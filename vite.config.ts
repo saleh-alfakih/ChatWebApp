@@ -1,3 +1,4 @@
+import path from "node:path";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 import { defineConfig, lazyPlugins } from "vite-plus";
@@ -30,6 +31,11 @@ export default defineConfig({
         specifier: "vite-plus/oxlint-plugin",
       },
     ],
+  },
+  resolve: {
+    alias: {
+      "@": path.resolve(import.meta.dirname, "./src"),
+    },
   },
   plugins: lazyPlugins(() => [react(), babel({ presets: [reactCompilerPreset()] })]),
 });
